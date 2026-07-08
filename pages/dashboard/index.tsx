@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Shipment } from '@/pages/api/shipments'
+import StatusBadge from '@/components/StatusBadge'
 
 type User = {
   id: number
@@ -38,7 +39,7 @@ export default function DashboardPage() {
 
       <h2 className="mt-6 text-xl font-semibold text-gray-900">Your Shipments:</h2>
 
-      <div className="mt-4 flex flex-col gap-4">
+      <div className="mt-4 flex flex-col gap-3">
 
         {/* loading skeleton during data fetching  */}
         {loading && (
@@ -57,9 +58,9 @@ export default function DashboardPage() {
           shipments?.map((shipment) => (
             <div
               key={shipment.id}
-              className="bg-gray-100 rounded p-3 shadow-md flex justify-between items-start"
+              className="bg-gray-100 rounded shadow-md flex items-stretch"
             >
-              <div className="flex flex-col text-gray-900">
+              <div className="flex flex-col text-gray-900 flex-1 p-3">
                 <span>Shipping ID: {shipment.id}</span>
                 <span>Shipping Date: {shipment.shippingDate}</span>
                 <span>Recipient Name: {shipment.recipientName}</span>
@@ -67,7 +68,11 @@ export default function DashboardPage() {
                 <span>Recipient Address: {shipment.recipientAddress}</span>
               </div>
 
-              <span>{shipment.status}</span>
+              <div className="border-l border-black" />
+
+              <div className="flex items-center justify-center p-3 w-64 shrink-0">
+                <StatusBadge status={shipment.status} />
+              </div>
             </div>
           ))}
       </div>

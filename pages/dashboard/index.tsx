@@ -52,9 +52,9 @@ export default function DashboardPage() {
           shipments?.map((shipment) => (
             <div
               key={shipment.id}
-              className="bg-gray-100 rounded shadow-md flex items-stretch"
+              className="bg-gray-100 rounded shadow-md flex flex-col sm:flex-row sm:items-stretch"
             >
-              <div className="flex flex-col text-gray-900 flex-1 p-3">
+              <div className="flex flex-col text-gray-900 p-3 sm:flex-1">
                 <span>Shipping ID: {shipment.id}</span>
                 <span>Shipping Date: {shipment.shippingDate}</span>
                 <span>Recipient Name: {shipment.recipientName}</span>
@@ -62,9 +62,9 @@ export default function DashboardPage() {
                 <span>Recipient Address: {shipment.recipientAddress}</span>
               </div>
 
-              <div className="border-l border-black" />
+              <div className="hidden sm:block sm:border-l sm:border-black" />
 
-              <div className="flex items-center justify-center p-3 w-64 shrink-0">
+              <div className="flex justify-end px-1 pb-3 sm:justify-center sm:items-center sm:p-3 sm:w-64 sm:shrink-0">
                 <StatusBadge status={shipment.status} />
               </div>
             </div>

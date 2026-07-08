@@ -1,21 +1,29 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import db from '@/lib/db'
-import type { Shipment } from '@/lib/types'
+import type { Shipment, ShipmentsResponse } from '@/lib/types'
 
 const CURRENT_USER_ID = 2
+const DEFAULT_LIMIT = 5
 
 export default function handler(
   req: NextApiRequest,
-  res: NextApiResponse<Shipment[]>
+  res: NextApiResponse<ShipmentsResponse>
 ) {
-  const shipments = db
+  const limit = Number(req.query.limit) || DEFAULT_LIMIT
+  const offset = Number(req.query.offset) || 0
+
+  const rows = db
     .prepare(
       `SELECT id, shippingDate, recipientName, recipientCountry, recipientAddress, status
        FROM shipments
        WHERE userId = ?
-       ORDER BY id DESC`
+       ORDER BY id DESC
+       LIMIT ? OFFSET ?`
     )
-    .all(CURRENT_USER_ID) as Shipment[]
+    .all(CURRENT_USER_ID, limit + 1, offset) as Shipment[]
 
-  res.status(200).json(shipments)
+  const hasMore = rows.length > limit
+  const shipments = hasMore ? rows.slice(0, limit) : rows
+
+  res.status(200).json({ shipments, hasMore })
 }

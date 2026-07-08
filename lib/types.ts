@@ -12,3 +12,8 @@ export type Shipment = {
   recipientAddress: string
   status: 'Pending Collection' | 'In Transit' | 'Delivered'
 }
+
+export type ShipmentsResponse = {
+  shipments: Shipment[]
+  hasMore: boolean
+}

@@ -2,28 +2,44 @@ import { useEffect, useState } from 'react'
 import type { User, Shipment } from '@/lib/types'
 import StatusBadge from '@/components/StatusBadge'
 
+const PAGE_SIZE = 5
+
 export default function DashboardPage() {
   const [user, setUser] = useState<User | null>(null)
-  const [shipments, setShipments] = useState<Shipment[] | null>(null)
+  const [shipments, setShipments] = useState<Shipment[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const [hasMore, setHasMore] = useState(false)
 
   useEffect(() => {
     async function loadDashboard() {
       const [userRes, shipmentsRes] = await Promise.all([
         fetch('/api/user'),
-        fetch('/api/shipments'),
+        fetch(`/api/shipments?limit=${PAGE_SIZE}&offset=0`),
       ])
       const [userData, shipmentsData] = await Promise.all([
         userRes.json(),
         shipmentsRes.json(),
       ])
       setUser(userData)
-      setShipments(shipmentsData)
+      setShipments(shipmentsData.shipments)
+      setHasMore(shipmentsData.hasMore)
       setLoading(false)
     }
 
     loadDashboard()
   }, [])
+
+  async function handleShowOlderShipments() {
+    setLoadingMore(true)
+    const res = await fetch(
+      `/api/shipments?limit=${PAGE_SIZE}&offset=${shipments.length}`
+    )
+    const data = await res.json()
+    setShipments((prev) => [...prev, ...data.shipments])
+    setHasMore(data.hasMore)
+    setLoadingMore(false)
+  }
 
   return (
     <main className="min-h-screen px-4 py-8 max-w-[46rem] mx-auto">
@@ -44,12 +60,12 @@ export default function DashboardPage() {
           </>
         )}
 
-        {!loading && shipments?.length === 0 && (
+        {!loading && shipments.length === 0 && (
           <p className="text-gray-500">No shipments yet.</p>
         )}
 
         {!loading &&
-          shipments?.map((shipment) => (
+          shipments.map((shipment) => (
             <div
               key={shipment.id}
               className="bg-gray-100 rounded shadow-md flex flex-col sm:flex-row sm:items-stretch"
@@ -70,6 +86,16 @@ export default function DashboardPage() {
             </div>
           ))}
       </div>
+
+      {!loading && hasMore && (
+        <button
+          onClick={handleShowOlderShipments}
+          disabled={loadingMore}
+          className="mt-4 bg-light-purple text-white font-bold px-4 py-2 rounded hover:bg-light-purple disabled:opacity-50"
+        >
+          {loadingMore ? 'Loading...' : 'Show Older Shipments'}
+        </button>
+      )}
     </main>
   )
 }

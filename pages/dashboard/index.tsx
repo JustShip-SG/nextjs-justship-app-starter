@@ -1,12 +1,6 @@
 import { useEffect, useState } from 'react'
-import type { Shipment } from '@/pages/api/shipments'
+import type { User, Shipment } from '@/lib/types'
 import StatusBadge from '@/components/StatusBadge'
-
-type User = {
-  id: number
-  name: string
-  email: string
-}
 
 export default function DashboardPage() {
   const [user, setUser] = useState<User | null>(null)
@@ -32,7 +26,7 @@ export default function DashboardPage() {
   }, [])
 
   return (
-    <main className="min-h-screen px-4 py-8 max-w-3xl mx-auto">
+    <main className="min-h-screen px-4 py-8 max-w-[46rem] mx-auto">
       <h1 className="text-3xl font-bold text-gray-900">
         {user ? `Hello, ${user.name}!` : 'Hello!'}
       </h1>

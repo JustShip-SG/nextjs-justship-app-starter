@@ -1,4 +1,4 @@
-import type { Shipment } from '@/pages/api/shipments'
+import type { Shipment } from '@/lib/types'
 
 const STATUS_STYLES: Record<Shipment['status'], string> = {
   'Pending Collection': 'text-yellow-600',

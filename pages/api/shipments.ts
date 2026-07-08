@@ -1,14 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import db from '@/lib/db'
-
-export type Shipment = {
-  id: number
-  shippingDate: string
-  recipientName: string
-  recipientCountry: string
-  recipientAddress: string
-  status: 'Pending Collection' | 'In Transit' | 'Delivered'
-}
+import type { Shipment } from '@/lib/types'
 
 const CURRENT_USER_ID = 2
 

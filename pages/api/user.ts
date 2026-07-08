@@ -1,11 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import db from '@/lib/db'
-
-type User = {
-  id: number
-  name: string
-  email: string
-}
+import type { User } from '@/lib/types'
 
 const CURRENT_USER_ID = 2
 

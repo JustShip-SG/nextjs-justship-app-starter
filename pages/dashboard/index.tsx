@@ -55,8 +55,19 @@ export default function DashboardPage() {
 
         {!loading &&
           shipments?.map((shipment) => (
-            <div key={shipment.id} className="bg-gray-100 rounded-md p-4 shadow-md">
-              {shipment.recipientName} — {shipment.status}
+            <div
+              key={shipment.id}
+              className="bg-gray-100 rounded p-3 shadow-md flex justify-between items-start"
+            >
+              <div className="flex flex-col text-gray-900">
+                <span>Shipping ID: {shipment.id}</span>
+                <span>Shipping Date: {shipment.shippingDate}</span>
+                <span>Recipient Name: {shipment.recipientName}</span>
+                <span>Recipient Country: {shipment.recipientCountry}</span>
+                <span>Recipient Address: {shipment.recipientAddress}</span>
+              </div>
+
+              <span>{shipment.status}</span>
             </div>
           ))}
       </div>

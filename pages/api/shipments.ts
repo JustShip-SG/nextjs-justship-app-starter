@@ -21,7 +21,7 @@ export default function handler(
       `SELECT id, shippingDate, recipientName, recipientCountry, recipientAddress, status
        FROM shipments
        WHERE userId = ?
-       ORDER BY shippingDate DESC`
+       ORDER BY id DESC`
     )
     .all(CURRENT_USER_ID) as Shipment[]
 
